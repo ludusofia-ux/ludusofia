@@ -1,0 +1,2398 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="atelier">
+  <title>Ludusofia — Filosofia, Cultura e Jogos Digitais no Brasil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Jost:ital,wght@0,300..500;1,300..500&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/scrollama.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Atelier) */
+      --background: #fafaf8;
+      --surface-container-low: #ece8e1;
+      --surface-container: #e5e0d8;
+      --surface-container-high: #ddd7cd;
+
+      /* Ink */
+      --on-surface: #111111;
+      --on-surface-variant: #5b5752;
+
+      /* Rules */
+      --outline: #111111;
+      --outline-variant: #d8d3cb;
+
+      /* Accents */
+      --primary: #111111;
+      --on-primary: #fafaf8;
+      --primary-container: #ece8e1;
+      --on-primary-container: #111111;
+      --secondary: #7a5c48;
+      --tertiary: #a89c8c;
+      --error: #9a2b22;
+      --on-error: #fafaf8;
+
+      /* Data series */
+      --data-1: #111111;
+      --data-2: #7a5c48;
+      --data-3: #948a7d;
+      --data-4: #55657a;
+      --data-context: #cfc9bf;
+
+      /* Fonts */
+      --font-headline: 'Bodoni Moda', Georgia, serif;
+      --font-body: 'Jost', sans-serif;
+      --font-label: 'Jost', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --rule-ink: 1px solid var(--outline);
+      --rule-stone: 1px solid var(--outline-variant);
+      --label-tracking: 0.22em;
+
+      /* Shared semantic tokens */
+      --positive: #2d5a43;
+      --warning: #8a5a19;
+      --focus: var(--primary);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.5rem, 1.4rem + 4vw, 4.75rem);
+      --headline-size: clamp(1.875rem, 1.25rem + 2.2vw, 2.75rem);
+      --subhead-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: var(--body-size);
+      line-height: 1.65;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Atelier Editorial Shell (no overflow:hidden so sticky scrollytelling works) */
+    .gallery-shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding-inline: clamp(1rem, 3vw, var(--space-xl));
+      overflow-x: clip;
+    }
+    .gallery-shell * { min-width: 0; }
+
+    /* Top Masthead */
+    .masthead {
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md) var(--space-xl);
+    }
+    .masthead-brand {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-md);
+    }
+    .brand-mark {
+      font-family: var(--font-label);
+      font-weight: 400;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface);
+      text-decoration: none;
+    }
+    .brand-sub {
+      font-family: var(--font-label);
+      font-weight: 400;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+    }
+    .masthead-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      align-items: center;
+    }
+    .nav-link {
+      font-family: var(--font-label);
+      font-weight: 400;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      padding-block: var(--space-sm);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      border-bottom: 1px solid transparent;
+      transition: color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .nav-link:hover,
+    .nav-link.is-active {
+      color: var(--on-surface);
+      border-bottom-color: var(--outline);
+    }
+
+    /* Typography helpers */
+    .label {
+      font-family: var(--font-label);
+      font-weight: 400;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface);
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 400;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+      margin: 0;
+    }
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.06;
+      letter-spacing: -0.01em;
+      font-optical-sizing: auto;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .display em,
+    h2 em,
+    h3 em {
+      font-style: italic;
+    }
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      font-optical-sizing: auto;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+    }
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+      font-optical-sizing: auto;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 64ch;
+    }
+    .lede {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: clamp(1.1875rem, 1.08rem + 0.45vw, 1.4375rem);
+      line-height: 1.6;
+      color: var(--on-surface);
+      max-width: 58ch;
+      margin: var(--space-lg) 0 0;
+    }
+
+    /* Buttons (Atelier square) */
+    .btn-primary,
+    .btn-secondary {
+      font-family: var(--font-label);
+      font-weight: 400;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: var(--rule-ink);
+    }
+    .btn-primary:hover {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--on-surface);
+      border: var(--rule-ink);
+    }
+    .btn-secondary:hover,
+    .btn-secondary.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-secondary:disabled,
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Title Block (Gallery Margins) */
+    .title-block {
+      padding: var(--space-2xl) 0 var(--space-xl);
+      border-bottom: var(--rule-ink);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.9fr);
+      gap: var(--space-2xl);
+      align-items: end;
+      margin-top: var(--space-lg);
+    }
+    .hero-quote-plate {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-md);
+    }
+    .hero-quote-plate blockquote {
+      margin: 0 0 var(--space-sm);
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+      line-height: 1.45;
+      color: var(--on-surface);
+    }
+    .hero-quote-plate cite {
+      font-style: normal;
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+    }
+
+    /* Key Figures (Ruled Top, no boxes) */
+    .key-figures {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-xl);
+      padding-block: var(--space-xl);
+    }
+    .ruled-top {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-sm);
+      background: transparent;
+    }
+    .ruled-top .value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: clamp(2rem, 1.4rem + 2vw, 3rem);
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      margin: var(--space-sm) 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+    .ruled-top .note {
+      font-size: 0.9375rem;
+      line-height: 1.5;
+      color: var(--secondary);
+      margin: 0;
+    }
+
+    /* Section framing */
+    .editorial-section {
+      padding-block: var(--space-2xl);
+      border-top: var(--rule-ink);
+    }
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: end;
+      margin-bottom: var(--space-xl);
+    }
+    .section-intro {
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* ══ PIN CORE — Sticky Scrollytelling ══ */
+    .scrolly {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .scrolly-graphic {
+      position: sticky;
+      top: 0;
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      margin: 0;
+      padding-block: var(--space-lg);
+    }
+    .steps {
+      padding: 18vh 0 24vh;
+    }
+    .step {
+      min-height: 68vh;
+      display: grid;
+      align-content: center;
+    }
+    .step-card {
+      border-top: var(--rule-ink);
+      padding: var(--space-lg) 0;
+      opacity: 0.42;
+      transform: translateY(8px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .step.is-active .step-card {
+      opacity: 1;
+      transform: none;
+    }
+    .step-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      margin-bottom: var(--space-sm);
+    }
+    .step-quote {
+      border-left: var(--rule-ink);
+      padding-left: var(--space-md);
+      margin-top: var(--space-md);
+      font-family: var(--font-headline);
+      font-style: italic;
+      color: var(--on-surface);
+      font-size: 1.05rem;
+    }
+
+    /* Exhibition Figure & SVG Canvas */
+    .constellation-frame {
+      width: 100%;
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-ink);
+      padding: var(--space-lg);
+    }
+    .constellation-svg {
+      width: 100%;
+      height: auto;
+      min-height: 360px;
+      display: block;
+    }
+    .beat-nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: var(--rule-stone);
+      align-items: center;
+    }
+    .beat-btn {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      min-width: 44px;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: transparent;
+      border: var(--rule-stone);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .beat-btn:hover {
+      border-color: var(--outline);
+      color: var(--on-surface);
+    }
+    .beat-btn.is-active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    figcaption {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-sm);
+      margin-top: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+    figcaption .label {
+      display: block;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* SVG styles inside Constellation */
+    .svg-axis-label {
+      font-family: var(--font-label);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      fill: var(--secondary);
+    }
+    .svg-node-text {
+      font-family: var(--font-body);
+      font-size: 11.5px;
+      fill: var(--on-surface-variant);
+      transition: fill var(--dur-short) var(--ease-out);
+    }
+    .svg-node-text.is-lit {
+      fill: var(--on-surface);
+      font-weight: 500;
+    }
+    .svg-edge {
+      stroke: var(--data-context);
+      stroke-width: 1;
+      fill: none;
+      opacity: 0.45;
+      transition: stroke var(--dur-long) var(--ease-out), stroke-width var(--dur-long) var(--ease-out), opacity var(--dur-long) var(--ease-out);
+    }
+    .svg-edge.is-lit {
+      stroke: var(--data-1);
+      stroke-width: 1.5;
+      opacity: 1;
+    }
+    .svg-edge.is-secondary-lit {
+      stroke: var(--data-2);
+      stroke-width: 1.25;
+      opacity: 0.9;
+    }
+    .svg-square {
+      fill: var(--background);
+      stroke: var(--data-context);
+      stroke-width: 1.25;
+      transition: fill var(--dur-short) var(--ease-out), stroke var(--dur-short) var(--ease-out);
+    }
+    .svg-square.is-lit {
+      fill: var(--data-1);
+      stroke: var(--data-1);
+    }
+    .svg-square.is-axis-lit {
+      fill: var(--data-2);
+      stroke: var(--data-2);
+    }
+
+    /* Section 2: Acervo Explorer */
+    .filter-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: end;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--rule-ink);
+      margin-bottom: var(--space-xl);
+    }
+    .edition-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-width: 240px;
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+      display: block;
+    }
+    .atelier-select {
+      background-color: transparent;
+      border: 0;
+      border-bottom: var(--rule-ink);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) 2.25rem var(--space-sm) 0;
+      min-height: 44px;
+      cursor: pointer;
+      color: var(--on-surface);
+      appearance: none;
+      background-image: linear-gradient(45deg, transparent 50%, var(--on-surface) 50%), linear-gradient(135deg, var(--on-surface) 50%, transparent 50%);
+      background-position: calc(100% - 14px) 52%, calc(100% - 8px) 52%;
+      background-size: 6px 6px, 6px 6px;
+      background-repeat: no-repeat;
+    }
+
+    .archive-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: var(--space-2xl);
+      align-items: start;
+    }
+
+    /* Atelier Ruled Table */
+    .atelier-table-wrap {
+      overflow-x: auto;
+    }
+    .atelier-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    .atelier-table th {
+      font-family: var(--font-label);
+      font-weight: 400;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface);
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+    }
+    .atelier-table td {
+      border-bottom: var(--rule-stone);
+      padding: var(--space-md) var(--space-md) var(--space-md) 0;
+      vertical-align: top;
+      font-size: 0.96875rem;
+    }
+    .atelier-table tbody tr {
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .atelier-table tbody tr:hover {
+      background-color: var(--surface-container-low);
+    }
+    .atelier-table tbody tr.is-selected {
+      background-color: var(--surface-container);
+    }
+    .row-ed {
+      font-variant-numeric: lining-nums tabular-nums;
+      white-space: nowrap;
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+    .row-title {
+      font-family: var(--font-headline);
+      font-size: 1.125rem;
+      line-height: 1.3;
+      color: var(--on-surface);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .row-lens {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+    .tag-taupe {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+      display: inline-block;
+    }
+
+    /* Specimen Plate (rare inset object) */
+    .specimen-plate {
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-ink);
+      padding: var(--space-lg);
+    }
+    .specimen-cover-viz {
+      border-bottom: var(--rule-stone);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-md);
+      display: grid;
+      grid-template-columns: 96px minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .cover-mini-svg {
+      width: 96px;
+      height: 128px;
+      display: block;
+      border: var(--rule-ink);
+      background-color: var(--background);
+    }
+    .specimen-sumario {
+      list-style: none;
+      margin: var(--space-md) 0;
+      padding: 0;
+      border-top: var(--rule-stone);
+    }
+    .specimen-sumario li {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-block: var(--space-sm);
+      border-bottom: var(--rule-stone);
+      font-size: 0.9375rem;
+      line-height: 1.4;
+    }
+    .specimen-page {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+      font-variant-numeric: lining-nums tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Chart Figure */
+    .chart-section {
+      margin-top: var(--space-2xl);
+      padding-top: var(--space-xl);
+      border-top: var(--rule-stone);
+    }
+    .chart-container {
+      width: 100%;
+      min-height: 280px;
+    }
+
+    /* Section 3: Linguagem & Portal Study */
+    .case-study-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: var(--space-2xl);
+      align-items: start;
+    }
+    .discourse-tabs {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+    .discourse-btn {
+      text-align: left;
+      background: transparent;
+      border: 0;
+      border-top: var(--rule-stone);
+      padding: var(--space-md) var(--space-sm);
+      min-height: 44px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .discourse-btn:hover {
+      background-color: var(--surface-container-low);
+    }
+    .discourse-btn.is-active {
+      border-top: var(--rule-ink);
+      background-color: var(--surface-container-low);
+    }
+    .discourse-analysis-plate {
+      margin-top: var(--space-md);
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-ink);
+      padding: var(--space-lg);
+    }
+    .discourse-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--rule-stone);
+    }
+
+    /* Crossword Challenge (Ed. 01 p. 7) */
+    .crossword-panel {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-lg);
+    }
+    .crossword-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .score-display {
+      font-family: var(--font-headline);
+      font-size: 1.75rem;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .crossword-list {
+      display: grid;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .cw-item {
+      border-bottom: var(--rule-stone);
+      padding-bottom: var(--space-md);
+    }
+    .cw-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+    .cw-field {
+      flex: 1 1 200px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .atelier-input {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      border-bottom: var(--rule-ink);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) 0;
+      min-height: 44px;
+      color: var(--on-surface);
+      transition: border-color var(--dur-short) var(--ease-out);
+    }
+    .atelier-input.is-correct {
+      border-bottom-color: var(--positive);
+      color: var(--positive);
+    }
+    .atelier-input.is-wrong {
+      border-bottom-color: var(--error);
+      color: var(--error);
+    }
+    .cw-feedback {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      min-height: 1.2em;
+      margin-top: var(--space-xs);
+    }
+    .cw-feedback.ok { color: var(--positive); }
+    .cw-feedback.err { color: var(--error); }
+    .cw-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Section 4: Independência & Pauta Lab */
+    .independence-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-2xl);
+      align-items: start;
+    }
+    .credits-ledger {
+      list-style: none;
+      margin: var(--space-lg) 0;
+      padding: 0;
+      border-top: var(--rule-ink);
+    }
+    .credits-ledger li {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-block: var(--space-sm);
+      border-bottom: var(--rule-stone);
+    }
+    .pauta-composer {
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-ink);
+      padding: var(--space-lg);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      margin-top: var(--space-md);
+      align-items: end;
+    }
+    .form-full {
+      grid-column: 1 / -1;
+    }
+    .pauta-list {
+      margin-top: var(--space-lg);
+      border-top: var(--rule-ink);
+      padding-top: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .pauta-card {
+      border-bottom: var(--rule-stone);
+      padding-bottom: var(--space-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: var(--space-md);
+    }
+    .status-inline {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin-top: var(--space-sm);
+      min-height: 1.4em;
+    }
+
+    /* Footer / Colophon */
+    .colophon {
+      border-top: var(--rule-ink);
+      padding-block: var(--space-2xl) var(--space-3xl);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-xl);
+    }
+    .colophon h4 {
+      font-family: var(--font-label);
+      font-weight: 400;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+      margin: 0 0 var(--space-sm);
+    }
+    .colophon p,
+    .colophon li {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.6;
+    }
+    .colophon ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Subtle reveal animation (GPU-safe) */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .section-head,
+      .scrolly,
+      .archive-layout,
+      .case-study-grid,
+      .independence-grid,
+      .colophon {
+        grid-template-columns: 1fr;
+      }
+      .scrolly-graphic {
+        position: relative;
+        min-height: auto;
+      }
+      .steps {
+        padding: var(--space-lg) 0;
+      }
+      .step {
+        min-height: auto;
+        margin-bottom: var(--space-xl);
+      }
+      .step-card {
+        opacity: 1;
+        transform: none;
+      }
+    }
+    @media (max-width: 640px) {
+      .key-figures,
+      .discourse-pair,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .specimen-cover-viz {
+        grid-template-columns: 1fr;
+      }
+      .title-block {
+        padding: var(--space-xl) 0 var(--space-lg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="gallery-shell">
+    <header class="masthead">
+      <div class="masthead-brand">
+        <a href="#manifesto" class="brand-mark">Ludusofia</a>
+        <span class="brand-sub">Publicação Independente · Acervo 2026</span>
+      </div>
+      <nav class="masthead-nav" aria-label="Navegação editorial">
+        <a href="#manifesto" class="nav-link is-active">Manifesto</a>
+        <a href="#trajetoria" class="nav-link">Trajetória</a>
+        <a href="#acervo" class="nav-link">Acervo</a>
+        <a href="#linguagem" class="nav-link">Linguagem &amp; Controle</a>
+        <a href="#independencia" class="nav-link">Independência</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- ABERTURA / MANIFESTO -->
+      <section id="manifesto" class="title-block">
+        <p class="kicker">Cultura, Filosofia e Crítica de Videogames · Brasil</p>
+        <h1 class="display">A filosofia escondida nas <em>trivialidades</em> do jogo digital</h1>
+
+        <div class="hero-grid">
+          <div>
+            <p class="lede">
+              Editada de forma independente por LyuXun ao longo de seis edições em 2026, a revista <strong>Ludusofia</strong> desloca o videogame das prateleiras do entretenimento descartável para o centro do debate filosófico, estético e político contemporâneo.
+            </p>
+          </div>
+          <aside class="hero-quote-plate" aria-label="Trecho do editorial fundador">
+            <blockquote>
+              “Assim como os poetas buscam encontrar sentido nas trivialidades do dia a dia, estaremos aqui buscando filosofia nas trivialidades dos jogos digitais.”
+            </blockquote>
+            <cite>LyuXun · Editorial da Edição 01 (Jan. 2026)</cite>
+          </aside>
+        </div>
+      </section>
+
+      <section class="key-figures" aria-label="Síntese quantitativa do acervo 2026">
+        <article class="ruled-top reveal-on-scroll">
+          <div class="label">Ciclo Editorial 2026</div>
+          <div class="value">06 Edições</div>
+          <p class="note">De janeiro a dezembro de 2026, consolidando ensaios autorais, glossários e bibliografias críticas.</p>
+        </article>
+        <article class="ruled-top reveal-on-scroll">
+          <div class="label">Obras Interativas Estudadas</div>
+          <div class="value">20+ Jogos</div>
+          <p class="note">De clássicos da Valve e metroidvanias góticos a experiências sobre luto, vigilância e existência.</p>
+        </article>
+        <article class="ruled-top reveal-on-scroll">
+          <div class="label">Repertório Teórico</div>
+          <div class="value">10+ Pensadores</div>
+          <p class="note">Platão, Aristóteles, Comte, Heidegger, Bakhtin, Huxley, Orwell, Debord, Bauman e Zuboff.</p>
+        </article>
+      </section>
+
+      <!-- SEÇÃO I: SCROLLYTELLING DA TRAJETÓRIA INTELECTUAL -->
+      <section id="trajetoria" class="editorial-section">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Seção I · Cartografia de Um Ano Editorial</p>
+            <h2>Do ensaio inaugural à <em>maturidade</em> intelectual da mídia</h2>
+          </div>
+          <p class="section-intro">
+            Cada edição de 2026 expandiu o alcance cultural da Ludusofia: o projeto começou provocando crises existenciais em torno da Valve e encerrou o ano articulando Aristóteles, Heidegger e Zygmunt Bauman. Role pelos marcos para ver a rede conceitual se construir.
+          </p>
+        </div>
+
+        <div class="scrolly">
+          <figure class="scrolly-graphic" aria-label="Cartografia dialética interativa entre edições e eixos filosóficos">
+            <div class="constellation-frame">
+              <svg id="constellationSvg" class="constellation-svg" viewBox="0 0 640 420" role="img" aria-label="Diagrama conectando as 6 edições de 2026 aos 4 eixos filosóficos da revista"></svg>
+
+              <div class="beat-nav-row" aria-label="Selecionar edição na linha do tempo">
+                <span class="label" style="margin-right: var(--space-sm);">Edição:</span>
+                <button type="button" class="beat-btn is-active" data-beat="0" onclick="jumpToBeat(0)">01</button>
+                <button type="button" class="beat-btn" data-beat="1" onclick="jumpToBeat(1)">02</button>
+                <button type="button" class="beat-btn" data-beat="2" onclick="jumpToBeat(2)">03</button>
+                <button type="button" class="beat-btn" data-beat="3" onclick="jumpToBeat(3)">04</button>
+                <button type="button" class="beat-btn" data-beat="4" onclick="jumpToBeat(4)">05</button>
+                <button type="button" class="beat-btn" data-beat="5" onclick="jumpToBeat(5)">06</button>
+              </div>
+            </div>
+            <figcaption id="constellationCaption">
+              <span class="label" id="capLabel">Lâmina 01 · Janeiro de 2026</span>
+              <span id="capText">Carregando cartografia editorial…</span>
+            </figcaption>
+          </figure>
+
+          <div class="steps" id="scrollySteps"></div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO II: ACERVO VIVO & ANATOMIA TEMÁTICA -->
+      <section id="acervo" class="editorial-section">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Seção II · O Acervo Documentado</p>
+            <h2>O diálogo entre o <em>controle</em> e a biblioteca</h2>
+          </div>
+          <p class="section-intro">
+            Na Ludusofia, a referência filosófica nunca funciona como ornamento acadêmico. Filtre os artigos documentados nas edições de 2026 por número ou eixo intelectual e inspecione o sumário completo de cada publicação.
+          </p>
+        </div>
+
+        <div class="filter-toolbar">
+          <div>
+            <span class="field-label" style="margin-bottom: var(--space-xs);">Filtrar por Edição</span>
+            <div class="edition-pills" id="editionFilterPills" role="group" aria-label="Filtro por edição">
+              <button type="button" class="btn-secondary is-active" data-ed="all" onclick="setEditionFilter('all')">Todas</button>
+              <button type="button" class="btn-secondary" data-ed="1" onclick="setEditionFilter('1')">Ed. 01</button>
+              <button type="button" class="btn-secondary" data-ed="2" onclick="setEditionFilter('2')">Ed. 02</button>
+              <button type="button" class="btn-secondary" data-ed="3" onclick="setEditionFilter('3')">Ed. 03</button>
+              <button type="button" class="btn-secondary" data-ed="4" onclick="setEditionFilter('4')">Ed. 04</button>
+              <button type="button" class="btn-secondary" data-ed="5" onclick="setEditionFilter('5')">Ed. 05</button>
+              <button type="button" class="btn-secondary" data-ed="6" onclick="setEditionFilter('6')">Ed. 06</button>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label for="axisSelect" class="field-label">Eixo Intelectual</label>
+            <select id="axisSelect" class="atelier-select" onchange="setAxisFilter(this.value)">
+              <option value="all">Todos os eixos temáticos</option>
+              <option value="poder">Linguagem, Poder &amp; Vigilância</option>
+              <option value="existencia">Existência, Consciência &amp; Luto</option>
+              <option value="estetica">Mito, Estética &amp; Narrativa</option>
+              <option value="industria">História, Trabalho &amp; Indústria</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="archive-layout">
+          <div class="atelier-table-wrap">
+            <table class="atelier-table" aria-label="Índice de artigos e ensaios da Ludusofia em 2026">
+              <thead>
+                <tr>
+                  <th scope="col">Ed.</th>
+                  <th scope="col">Artigo &amp; Obra</th>
+                  <th scope="col">Eixo</th>
+                </tr>
+              </thead>
+              <tbody id="articlesTableBody"></tbody>
+            </table>
+          </div>
+
+          <aside class="specimen-plate" id="editionSpecimenPlate" aria-live="polite">
+            <div class="specimen-cover-viz">
+              <svg id="specimenCoverSvg" class="cover-mini-svg" viewBox="0 0 96 128" aria-hidden="true"></svg>
+              <div>
+                <p class="kicker" id="specMeta">Edição 01 · Jan. 2026</p>
+                <h3 id="specTitle">O ponta pé inicial foi dado</h3>
+                <span class="tag-taupe" id="specThemeTag">Positivismo · Valve · Portal</span>
+              </div>
+            </div>
+            <p id="specQuote" style="font-style: italic; color: var(--on-surface);"></p>
+            <div class="label" style="margin-top: var(--space-md);">Sumário &amp; Pautas Documentadas</div>
+            <ul class="specimen-sumario" id="specSumario"></ul>
+            <p class="field-label" style="margin-top: var(--space-md);">Referências e Pensadores</p>
+            <p id="specRefs" style="margin: var(--space-xs) 0 0; font-size: 0.9375rem; color: var(--on-surface-variant);"></p>
+          </aside>
+        </div>
+
+        <figure class="chart-section">
+          <h3>Distribuição do repertório editorial por eixo em 2026</h3>
+          <p class="section-intro" style="margin-bottom: var(--space-md);">
+            Contagem de pautas e ensaios documentados nos sumários e capas das seis edições, evidenciando o equilíbrio entre crítica política, ontologia e estética.
+          </p>
+          <div class="chart-container" id="axisChartWrap">
+            <svg id="axisChartSvg" viewBox="0 0 760 260" style="width: 100%; height: auto; min-height: 240px; display: block;" role="img" aria-label="Gráfico horizontal de pautas por eixo temático nas 6 edições"></svg>
+          </div>
+          <figcaption>
+            <span class="label">Figura 01 · Anatomia Temática do Ciclo 2026</span>
+            Fonte: Sumários e chamadas de capa das Edições 01 a 06 da revista Ludusofia (Jan.–Dez. 2026). A partir da Edição 02, a publicação institucionalizou seções fixas de Glossário e Referências Bibliográficas.
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- SEÇÃO III: ESTUDO DE CASO — LINGUAGEM E CONTROLE (ED. 01) -->
+      <section id="linguagem" class="editorial-section">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Seção III · Estudo de Caso da Edição 01</p>
+            <h2>Quando a <em>ciência</em> vira retórica de submissão</h2>
+          </div>
+          <p class="section-intro">
+            No artigo central de estreia, <em>“A linguagem como ferramenta de controle”</em>, a Ludusofia investiga por que obedecemos a GLaDOS em <em>Portal</em> e <em>Portal 2</em> — revelando como o positivismo tecnocrático molda nossa confiança cega no discurso científico.
+          </p>
+        </div>
+
+        <div class="case-study-grid">
+          <div>
+            <h3>Dissecção do discurso da Aperture Science</h3>
+            <p>
+              Como aponta a revista na Edição 01 (p. 8), nossa sociedade contemporânea é herdeira do <strong>positivismo de Auguste Comte</strong>. Ao construir todo o ambiente de <em>Portal</em> sob a estética e a retórica científico-tecnocrática, a Aperture Science faz o jogador aceitar premissas manipuladoras como verdades neutras — apenas porque foram ditas em nome da ciência.
+            </p>
+            <p>
+              Na mesma edição (p. 4–5), a revista contrapõe esse controle fechado à estratégia real da <strong>Valve</strong>: fundada em 1996 por ex-milionários da Microsoft (Gabe Newell e Mike Harrington), a empresa distribuiu gratuitamente o SDK de <em>Half-Life</em> e transformou mods da comunidade — como <em>Counter-Strike</em>, <em>Team Fortress Classic</em> e <em>Day of Defeat</em> — em pilares da cultura PC.
+            </p>
+
+            <div class="discourse-tabs" role="tablist" aria-label="Mecanismos discursivos analisados na Edição 01">
+              <button type="button" class="discourse-btn is-active" data-disc="0" onclick="selectDiscourse(0)">
+                <span class="label">01 · Fé Positivista (Comte)</span>
+                <span class="tag-taupe">Portal / p. 8</span>
+              </button>
+              <button type="button" class="discourse-btn" data-disc="1" onclick="selectDiscourse(1)">
+                <span class="label">02 · O Humor como Cortina Retórica</span>
+                <span class="tag-taupe">GLaDOS / p. 8</span>
+              </button>
+              <button type="button" class="discourse-btn" data-disc="2" onclick="selectDiscourse(2)">
+                <span class="label">03 · A Promessa que Nunca se Cumpre</span>
+                <span class="tag-taupe">Simbolismo / p. 7</span>
+              </button>
+              <button type="button" class="discourse-btn" data-disc="3" onclick="selectDiscourse(3)">
+                <span class="label">04 · Abertura de Código vs. Controle</span>
+                <span class="tag-taupe">Valve SDK / p. 4–5</span>
+              </button>
+            </div>
+
+            <div class="discourse-analysis-plate" id="discoursePlate" aria-live="polite"></div>
+          </div>
+
+          <div class="crossword-panel">
+            <div class="crossword-header">
+              <div>
+                <p class="kicker">Edição 01 · Página 7 · Teste Original</p>
+                <h3>Palavras Cruzadas de GLaDOS</h3>
+              </div>
+              <div class="score-display" id="cwScoreDisplay">0 / 10</div>
+            </div>
+            <p style="font-style: italic; color: var(--on-surface-variant);">
+              “GLaDOS mandou avisar que esse teste está errado e que um ser humano comum não conseguiria resolvê-lo.”
+            </p>
+
+            <div class="crossword-list" id="crosswordList"></div>
+
+            <div class="cw-actions">
+              <button type="button" class="btn-primary" onclick="checkAllCrossword()">Verificar Respostas</button>
+              <button type="button" class="btn-secondary" id="toggleGabaritoBtn" onclick="toggleCrosswordAnswers()">Revelar Gabarito (Ed. 01)</button>
+              <button type="button" class="btn-secondary" id="resetCwBtn" onclick="resetCrossword(this)">Reiniciar Teste</button>
+            </div>
+            <div class="status-inline" id="cwStatusMsg" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO IV: INDEPENDÊNCIA EDITORIAL E LABORATÓRIO DE PAUTAS -->
+      <section id="independencia" class="editorial-section">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Seção IV · Resistência Cultural</p>
+            <h2>Uma redação de <em>um só</em> autor para uma comunidade inteira</h2>
+          </div>
+          <p class="section-intro">
+            A relevância intelectual da Ludusofia é inseparável de sua forma de produção: uma publicação independente brasileira que recusa o ritmo algorítmico para formar leitores — chegando a exortar o público na Edição 04 a comprar e ler os textos filosóficos originais.
+          </p>
+        </div>
+
+        <div class="independence-grid">
+          <div>
+            <h3>Ficha de produção artesanal</h3>
+            <p>
+              Do expediente de todas as edições de 2026 emerge a dimensão autoral do projeto: toda a cadeia editorial — concepção filosófica, diagramação, tratamento visual e revisão — é conduzida por uma única voz, ampliada pelo podcast no Spotify e pelo diálogo aberto com os leitores.
+            </p>
+            <ul class="credits-ledger" aria-label="Expediente documentado da revista">
+              <li><span class="label">Edição &amp; Curadoria</span><span>Lyu (LyuXun)</span></li>
+              <li><span class="label">Diagramação</span><span>Lyu</span></li>
+              <li><span class="label">Tratamento de Imagem</span><span>Lyu</span></li>
+              <li><span class="label">Assistente de Produção</span><span>Lyu</span></li>
+              <li><span class="label">Revisão</span><span>Lyu</span></li>
+              <li><span class="label">Extensão Sonora</span><span>Podcast no Spotify</span></li>
+            </ul>
+            <aside class="hero-quote-plate" style="margin-top: var(--space-lg);">
+              <blockquote>
+                “Se tiverem os textos em casa, LEIAM, caso não tenham, COMPREM e LEIAM, a leitura é essencial para as ‘giradas de chaves’ nas vidas de vocês.”
+              </blockquote>
+              <cite>Nota bibliográfica · Ludusofia Edição 04 (Jun. 2026)</cite>
+            </aside>
+          </div>
+
+          <div class="pauta-composer">
+            <p class="kicker">Diálogo com a Comunidade · “Nossos canais estarão sempre abertos”</p>
+            <h3>Laboratório de Pautas Filosóficas</h3>
+            <p style="font-size: 0.96875rem; color: var(--on-surface-variant);">
+              Na tradição dos editoriais da Ludusofia, experimente articular um jogo digital a um conceito ou pensador para compor uma sugestão de pauta editorial. Suas fichas ficam salvas localmente nesta sessão.
+            </p>
+
+            <form id="pautaForm" onsubmit="submitPauta(event)">
+              <div class="form-grid">
+                <div>
+                  <label for="pautaPreset" class="field-label">Inspiração do Acervo (Opcional)</label>
+                  <select id="pautaPreset" class="atelier-select" style="width: 100%;" onchange="applyPautaPreset(this.value)">
+                    <option value="">Escolher exemplo ou redigir…</option>
+                    <option value="0">Spiritfarer × Aristóteles (Ética a Nicômaco)</option>
+                    <option value="1">Project Zomboid × Heidegger (Ser-para-a-morte)</option>
+                    <option value="2">American Arcadia × Guy Debord (Espetáculo)</option>
+                    <option value="3">Stray × Platão (Caverna High-Tech)</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="pautaAxis" class="field-label">Eixo Editorial</label>
+                  <select id="pautaAxis" class="atelier-select" style="width: 100%;">
+                    <option value="Linguagem, Poder & Vigilância">Linguagem, Poder &amp; Vigilância</option>
+                    <option value="Existência, Consciência & Luto">Existência, Consciência &amp; Luto</option>
+                    <option value="Mito, Estética & Narrativa">Mito, Estética &amp; Narrativa</option>
+                    <option value="História, Trabalho & Indústria">História, Trabalho &amp; Indústria</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="pautaGame" class="field-label">Jogo Analisado</label>
+                  <input type="text" id="pautaGame" class="atelier-input" placeholder="Ex.: Disco Elysium" required>
+                </div>
+                <div>
+                  <label for="pautaThinker" class="field-label">Pensador ou Conceito</label>
+                  <input type="text" id="pautaThinker" class="atelier-input" placeholder="Ex.: Zygmunt Bauman" required>
+                </div>
+                <div class="form-full">
+                  <label for="pautaThesis" class="field-label">Pergunta Filosófica Central</label>
+                  <input type="text" id="pautaThesis" class="atelier-input" placeholder="Qual crise ou questão existencial a mecânica desse jogo revela?" required>
+                </div>
+              </div>
+              <div class="cw-actions" style="margin-top: var(--space-lg);">
+                <button type="submit" class="btn-primary">Registrar Ficha de Pauta</button>
+                <button type="button" class="btn-secondary" onclick="exportPautasText()">Exportar Fichas (.txt)</button>
+              </div>
+              <div class="status-inline" id="pautaFormMsg" aria-live="polite"></div>
+            </form>
+
+            <div class="pauta-list" id="pautaListContainer"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- COLOFÃO -->
+    <footer class="colophon">
+      <div>
+        <h4>Canais de Transmissão (Texto Simples)</h4>
+        <ul>
+          <li><strong>X / Twitter:</strong> @ludusofia_</li>
+          <li><strong>Instagram:</strong> @ludusofia_</li>
+          <li><strong>E-mail:</strong> ludusofia@gmail.com</li>
+          <li><strong>Apoio:</strong> apoia.se/ludusofia</li>
+          <li><strong>Áudio:</strong> Escute-nos no Spotify</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Aviso Editorial Autêntico</h4>
+        <p>
+          LUDUSOFIA é uma publicação independente. A LUDUSOFIA não se responsabiliza por conceitos emitidos em artigos assinados ou por qualquer conteúdo publicitário comercial, sendo este último de inteira responsabilidade dos anunciantes. Todos os personagens e imagens têm direitos reservados aos respectivos proprietários, utilizados para divulgação e resenha.
+        </p>
+      </div>
+      <div>
+        <h4>Fontes Documentais</h4>
+        <p>
+          Síntese editorial construída a partir dos excertos das Edições 01 (Jan. 2026), 02 (Fev. 2026), 03 (Mai. 2026), 04 (Jun. 2026), 05 (Ago. 2026) e 06 (Dez. 2026) da revista Ludusofia.
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* ══ DADOS DOCUMENTADOS DAS 6 EDIÇÕES (2026) ══ */
+    const EDITIONS = [
+      {
+        num: 1,
+        code: `Ed. 01`,
+        month: `Jan. 2026`,
+        editorialTitle: `O ponta pé inicial foi dado`,
+        quote: `“É com uma enorme satisfação que eu venho compartilhar com vocês a edição primeira da revista LUDUSOFIA, que nasce com a leveza de uma pluma caindo ao relento mas com a pretensão de voar pelo mundo.”`,
+        focusTag: `Positivismo · Valve · Portal`,
+        thinkers: `Auguste Comte (Positivismo) · Análise do Discurso · História da Valve (Gabe Newell & Mike Harrington)`,
+        coverCallouts: [`Uma história sobre a Valve`, `Gordon Freeman`, `Quem foi Cave Johnson?`, `A linguagem como ferramenta de controle`],
+        sumario: [
+          { page: `p. 4`, title: `3 Fatos surpreendentes sobre a Valve que mudam tudo o que você pensava saber` },
+          { page: `p. 7`, title: `Palavras Cruzadas (Desafio de GLaDOS)` },
+          { page: `p. 8`, title: `A linguagem como ferramenta de controle` },
+          { page: `p. 12`, title: `Cave Johnson: O Visionário Externo e Fundador de Aperture Science` },
+          { page: `p. 15`, title: `Além do Pé de Cabra: 3 Fatos Surpreendentes Sobre Gordon Freeman` },
+          { page: `p. 18`, title: `No fim, quem é que manda em tudo?` }
+        ],
+        axesLit: [0, 3],
+        coverPattern: `portal`
+      },
+      {
+        num: 2,
+        code: `Ed. 02`,
+        month: `Fev. 2026`,
+        editorialTitle: `Um Passo depois do outro`,
+        quote: `“Essa edição talvez tenha ficado um pouco mais densa que a anterior, mas vem tentando cumprir tudo que pensei sobre o projeto inicial do LuduSofia: análises filosóficas sobre esses jogos que muitos acham legais, mas não sabem por que são tão legais.”`,
+        focusTag: `Espetáculo · Vigilância · Storytelling`,
+        thinkers: `Guy Debord (A Sociedade do Espetáculo) · Shoshana Zuboff · Aldous Huxley · George Orwell · Carnavalização (Bakhtin)`,
+        coverCallouts: [`FEZ: Um jogo encantador`, `O caos em forma de Gansa`, `Um jogo para o fim de semana`, `American Arcadia e a Sociedade do Espetáculo`],
+        sumario: [
+          { page: `p. 4`, title: `Storytelling: a arte de contar estórias também presente nos jogos` },
+          { page: `p. 5`, title: `A Bird Story e o poder do storytelling: silêncio, afeto e narrativa interativa` },
+          { page: `p. 7`, title: `Caça-palavras` },
+          { page: `p. 8`, title: `Aldous Huxley e George Orwell, onde se convergem?` },
+          { page: `p. 9`, title: `O Preço do Entretenimento: A Ilusão de uma Vida Perfeita em Arcadia` },
+          { page: `p. 11`, title: `Shoshana Zuboff e American Arcadia` },
+          { page: `p. 12`, title: `Quem foi Guy Debord e o que é A sociedade do espetáculo?` },
+          { page: `p. 14`, title: `Vamos de Cripto?` },
+          { page: `p. 15`, title: `FEZ: O Desafio de Olhar Além do Óbvio` },
+          { page: `p. 16`, title: `Já ouviu falar em Carnavalização???` },
+          { page: `p. 17–18`, title: `Glossário e Lista de obras usadas como referências` }
+        ],
+        axesLit: [0, 2],
+        coverPattern: `arcadia`
+      },
+      {
+        num: 3,
+        code: `Ed. 03`,
+        month: `Mai. 2026`,
+        editorialTitle: `Demorou, mas saiu!`,
+        quote: `“A Maturidade nos Jogos: Quando o Videogame se Torna Espelho da Existência — consolidando ensaios sobre consciência, vulnerabilidade, afeto poético e mito.”`,
+        focusTag: `Consciência · Existência · Mito`,
+        thinkers: `Problema da Consciência (NieR: Automata) · Existência e Fraqueza (Hyper Light Drifter) · Mitologia em Hades`,
+        coverCallouts: [`Journey, uma encantadora viagem`, `NieR: Automata: o problema da consciência`, `Luz na Escuridão, bastidores e encanto de Child of Light`, `Hyper Light Drifter: quando a fraqueza se torna força`],
+        sumario: [
+          { page: `p. 4`, title: `A Maturidade nos Jogos: Quando o Videogame se Torna Espelho da Existência` },
+          { page: `p. 6`, title: `Caçe as Palavras mesmo!` },
+          { page: `p. 9`, title: `Hyper Light Drifter: quando a fraqueza se torna força` },
+          { page: `p. 12`, title: `Há jogos que querem impressionar. Child of Light quer tocar` },
+          { page: `p. 13`, title: `Luz na Escuridão, bastidores e encanto de Child of Light` },
+          { page: `p. 14`, title: `Palavras cruzadas` },
+          { page: `p. 15`, title: `NieR: Automata: o problema da consciência` },
+          { page: `p. 17`, title: `Nem só de reflexões filosóficas vivem os gamers hahaha!` },
+          { page: `p. 18`, title: `A genialidade de Hades` },
+          { page: `p. 21–22`, title: `Glossário e Lista de obras usadas como referências` }
+        ],
+        axesLit: [1, 2],
+        coverPattern: `nier`
+      },
+      {
+        num: 4,
+        code: `Ed. 04`,
+        month: `Jun. 2026`,
+        editorialTitle: `Leitura como “girada de chave”`,
+        quote: `“Essas são obras que norteiam a maioria dos artigos presentes nesta edição. Se tiverem os textos em casa, LEIAM, caso não tenham, COMPREM e LEIAM, a leitura é essencial para as ‘giradas de chaves’ nas vidas de vocês.”`,
+        focusTag: `Heidegger · Platão · Capitalismo`,
+        thinkers: `Martin Heidegger (Project Zomboid) · Platão — A Caverna High-Tech (Stray) · Crítica ao Capitalismo (Dungeons of Hinterberg)`,
+        coverCallouts: [`Dungeons of Hinterberg e o Capitalismo`, `Gris é um jogo sobre emoções`, `Project Zomboid encontra-se com Heidegger`, `Stray - A caverna de Platão High-Tech`],
+        sumario: [
+          { page: `Capa`, title: `Dungeons of Hinterberg e o Capitalismo` },
+          { page: `Capa`, title: `Gris é um jogo sobre emoções` },
+          { page: `Capa`, title: `Project Zomboid encontra-se com Heidegger` },
+          { page: `Capa`, title: `Stray — A caverna de Platão High-Tech` },
+          { page: `Final`, title: `Lista comentada de obras filosóficas norteadoras` }
+        ],
+        axesLit: [0, 1],
+        coverPattern: `stray`
+      },
+      {
+        num: 5,
+        code: `Ed. 05`,
+        month: `Ago. 2026`,
+        editorialTitle: `Nem todo jogo se platina`,
+        quote: `“Nem todo jogo se platina — uma provocação à obsessão produtivista nos videogames para defender o olhar atento sobre a arquitetura gótica, a simbologia e o mito fundador.”`,
+        focusTag: `Gótico · Mito · Metroidvania`,
+        thinkers: `Arquitetura Gótica (Castlevania: SotN) · Simbologia e Mito Fundador (Hollow Knight) · Fé Contemporânea (Blasphemous)`,
+        coverCallouts: [`Castlevania: Symphony of the Night`, `Blasphemous: fé na contemporaneidade?`, `Metroidvania: o que é, afinal?`, `Hollow Knight: A simbologia e o Mito Fundador`],
+        sumario: [
+          { page: `p. 4`, title: `Metroidvania: como surgiu e o que podemos aprender filosoficamente a partir de sua estrutura?` },
+          { page: `p. 5`, title: `Castlevania: Symphony of the Night: A exaltação da Arquitetura Gótica` },
+          { page: `p. 9`, title: `Refresque a memória` },
+          { page: `p. 10`, title: `Hollow Knight: A simbologia e o Mito Fundador` },
+          { page: `p. 11+`, title: `Blasphemous: a fé pelos olhos da contemporaneidade` }
+        ],
+        axesLit: [2, 3],
+        coverPattern: `gothic`
+      },
+      {
+        num: 6,
+        code: `Ed. 06`,
+        month: `Dez. 2026`,
+        editorialTitle: `Ética, Tempo e o Adeus`,
+        quote: `“Ética a Nicômaco despensa qualquer tipo de propaganda, não é apenas um livro, mas sim obra essencial para entender conceitos como Justiça, Prudência, convívio entre pares e outros conjuntos de riquezas humanas.”`,
+        focusTag: `Aristóteles · Bauman · Finitude`,
+        thinkers: `Aristóteles (Ética a Nicômaco) · Zygmunt Bauman · Filosofia da Finitude (Spiritfarer) · Trabalho e Persistência (No Man's Sky)`,
+        coverCallouts: [`Spiritfarer - A filosofia à beira do adeus`, `Sea of Stars tem tudo para ser um clássico, exceto o tempo`, `Identidade e existência em Tokyo 42`, `No Man’s Sky – Sucesso depende de muito esforço`],
+        sumario: [
+          { page: `Capa`, title: `Spiritfarer — A filosofia à beira do adeus` },
+          { page: `Capa`, title: `Sea of Stars tem tudo para ser um clássico, exceto o tempo` },
+          { page: `Capa`, title: `Identidade e existência em Tokyo 42` },
+          { page: `Capa`, title: `No Man’s Sky – Sucesso depende de muito esforço` },
+          { page: `Final`, title: `Leituras: Ética a Nicômaco (Aristóteles) e Zygmunt Bauman` }
+        ],
+        axesLit: [1, 3],
+        coverPattern: `spiritfarer`
+      }
+    ];
+
+    const AXES = [
+      { id: `poder`, label: `Linguagem, Poder & Vigilância`, short: `Poder & Discurso`, count: 8 },
+      { id: `existencia`, label: `Existência, Consciência & Luto`, short: `Existência & Luto`, count: 7 },
+      { id: `estetica`, label: `Mito, Estética & Narrativa`, short: `Mito & Estética`, count: 9 },
+      { id: `industria`, label: `História, Trabalho & Indústria`, short: `História & Indústria`, count: 5 }
+    ];
+
+    const ARTICLES = [
+      { ed: 1, title: `A linguagem como ferramenta de controle`, game: `Portal & Portal 2`, lens: `Positivismo de Auguste Comte e análise do discurso tecnocrático`, axis: `poder` },
+      { ed: 1, title: `3 Fatos surpreendentes sobre a Valve`, game: `Half-Life, CS & Team Fortress`, lens: `Origens na Microsoft, SDK gratuito, modders e o caos de Half-Life 2`, axis: `industria` },
+      { ed: 1, title: `Cave Johnson: O Visionário Externo`, game: `Portal 2`, lens: `Retórica corporativa e ciência sem freios em Aperture Science`, axis: `poder` },
+      { ed: 1, title: `Além do Pé de Cabra: Gordon Freeman`, game: `Half-Life`, lens: `O silêncio do protagonista como projeção filosófica`, axis: `existencia` },
+      { ed: 2, title: `Quem foi Guy Debord e A Sociedade do Espetáculo?`, game: `American Arcadia`, lens: `Alienação mediada por imagens e vida transformada em reality show`, axis: `poder` },
+      { ed: 2, title: `Shoshana Zuboff e American Arcadia`, game: `American Arcadia`, lens: `Capitalismo de vigilância e monitoramento comportamental`, axis: `poder` },
+      { ed: 2, title: `Aldous Huxley e George Orwell, onde se convergem?`, game: `American Arcadia`, lens: `Síntese entre controle pelo prazer e controle pela vigilância`, axis: `poder` },
+      { ed: 2, title: `A Bird Story e o poder do storytelling`, game: `A Bird Story`, lens: `Silêncio, afeto e narrativa interativa sem diálogos verbais`, axis: `estetica` },
+      { ed: 2, title: `FEZ: O Desafio de Olhar Além do Óbvio`, game: `FEZ`, lens: `Perspectiva dimensional como metáfora epistemológica`, axis: `estetica` },
+      { ed: 2, title: `Já ouviu falar em Carnavalização???`, game: `Untitled Goose Game`, lens: `Subversão lúdica da ordem cotidiana e humor bakhtiniano`, axis: `estetica` },
+      { ed: 3, title: `A Maturidade nos Jogos: Espelho da Existência`, game: `Panorama / Journey`, lens: `Transição do videogame para a reflexão existencial madura`, axis: `existencia` },
+      { ed: 3, title: `NieR: Automata: o problema da consciência`, game: `NieR: Automata`, lens: `Subjetividade artificial, sentido e finitude pós-humana`, axis: `existencia` },
+      { ed: 3, title: `Hyper Light Drifter: quando a fraqueza se torna força`, game: `Hyper Light Drifter`, lens: `Vulnerabilidade física transformada em poética da resistência`, axis: `existencia` },
+      { ed: 3, title: `Luz na Escuridão, bastidores e encanto de Child of Light`, game: `Child of Light`, lens: `Delicadeza estética e fábula poética como linguagem`, axis: `estetica` },
+      { ed: 3, title: `A genialidade de Hades`, game: `Hades`, lens: `Mitologia grega, repetição e estrutura narrativa roguelike`, axis: `estetica` },
+      { ed: 4, title: `Project Zomboid encontra-se com Heidegger`, game: `Project Zomboid`, lens: `Ser-no-mundo, angústia e finitude diante da sobrevivência`, axis: `existencia` },
+      { ed: 4, title: `Stray — A caverna de Platão High-Tech`, game: `Stray`, lens: `Alegoria da Caverna revisitada em uma metrópole subterrânea cibernética`, axis: `poder` },
+      { ed: 4, title: `Dungeons of Hinterberg e o Capitalismo`, game: `Dungeons of Hinterberg`, lens: `Turismo de aventura, exaustão laboral e mercantilização do ócio`, axis: `industria` },
+      { ed: 4, title: `Gris é um jogo sobre emoções`, game: `Gris`, lens: `Elaboração visual do luto e retorno da cor como metáfora afetiva`, axis: `existencia` },
+      { ed: 5, title: `Metroidvania: o que podemos aprender filosoficamente?`, game: `Gênero Metroidvania`, lens: `Arquitetura labiríntica e conquista gradual de autonomia espacial`, axis: `industria` },
+      { ed: 5, title: `Castlevania: A exaltação da Arquitetura Gótica`, game: `Castlevania: SotN`, lens: `Sublime arquitetônico e memória visual do gótico nos jogos`, axis: `estetica` },
+      { ed: 5, title: `Hollow Knight: A simbologia e o Mito Fundador`, game: `Hollow Knight`, lens: `Ruína, sacrifício e construção mitológica de Hallownest`, axis: `estetica` },
+      { ed: 5, title: `Blasphemous: a fé pelos olhos da contemporaneidade`, game: `Blasphemous`, lens: `Iconografia religiosa, penitência e tensão com o mundo atual`, axis: `estetica` },
+      { ed: 6, title: `Spiritfarer — A filosofia à beira do adeus`, game: `Spiritfarer`, lens: `Ética do cuidado, despedida e justiça no convívio (Aristóteles)`, axis: `existencia` },
+      { ed: 6, title: `Sea of Stars: clássico e a questão do tempo`, game: `Sea of Stars`, lens: `Nostalgia, ritmo contemporâneo e temporalidade em Bauman`, axis: `estetica` },
+      { ed: 6, title: `Identidade e existência em Tokyo 42`, game: `Tokyo 42`, lens: `Despersonalização urbana e perspectiva isométrica na modernidade líquida`, axis: `poder` },
+      { ed: 6, title: `No Man’s Sky – Sucesso depende de muito esforço`, game: `No Man’s Sky`, lens: `Ética do trabalho contínuo e redenção na indústria dos jogos`, axis: `industria` }
+    ];
+
+    const SCROLLY_BEATS = [
+      {
+        title: `Edição 01 · A semente e a linguagem do controle`,
+        meta: `Jan. 2026 · 18 páginas`,
+        body: `LyuXun inaugura a Ludusofia investigando a história contraintuitiva da Valve e expondo como o positivismo de Auguste Comte sustenta a manipulação linguística de GLaDOS em Portal.`,
+        quote: `“Aceitamos inicialmente diversas premissas que nos são dadas como verdades apenas pelo fato de serem ditas em um ambiente científico.”`
+      },
+      {
+        title: `Edição 02 · Espetáculo, vigilância e rigor bibliográfico`,
+        meta: `Fev. 2026 · Com Glossário e Referências`,
+        body: `A revista amadurece sua estrutura intelectual ao adotar Glossário e Lista de Obras de Referência. Em torno de American Arcadia e FEZ, coloca Guy Debord, Shoshana Zuboff, Huxley e Orwell em diálogo direto.`,
+        quote: `“Análises filosóficas sobre esses jogos que muitos acham legais, mas não sabem por que são tão legais.”`
+      },
+      {
+        title: `Edição 03 · O videogame como espelho da existência`,
+        meta: `Mai. 2026 · 22 páginas`,
+        body: `Do problema da consciência em NieR: Automata à força na vulnerabilidade em Hyper Light Drifter, a Edição 03 formula a tese da maturidade estética dos jogos digitais.`,
+        quote: `“Há jogos que querem impressionar. Child of Light quer tocar.”`
+      },
+      {
+        title: `Edição 04 · Heidegger, Platão e o chamado à leitura`,
+        meta: `Jun. 2026 · Ciclo Filosófico`,
+        body: `Project Zomboid encontra Heidegger, Stray reencena a Caverna de Platão e Dungeons of Hinterberg tensiona o capitalismo — culminando em um apelo veemente para que o leitor leia as obras filosóficas originais.`,
+        quote: `“A leitura é essencial para as ‘giradas de chaves’ nas vidas de vocês.”`
+      },
+      {
+        title: `Edição 05 · Estética gótica contra a cultura da platina`,
+        meta: `Ago. 2026 · Dossiê Metroidvania`,
+        body: `Com o editorial “Nem todo jogo se platina”, a Ludusofia critica a lógica de produtividade no lazer para contemplar a arquitetura gótica de Castlevania, a simbologia de Hollow Knight e a fé em Blasphemous.`,
+        quote: `“O que podemos aprender filosoficamente a partir da estrutura de um Metroidvania?”`
+      },
+      {
+        title: `Edição 06 · Ética a Nicômaco, Bauman e o adeus`,
+        meta: `Dez. 2026 · Fechamento Anual`,
+        body: `Encerrando 2026, Spiritfarer conduz uma reflexão sobre finitude e despedida, amparada na Justiça e Prudência da Ética a Nicômaco de Aristóteles e nos diagnósticos de Zygmunt Bauman.`,
+        quote: `“Obra essencial para entender conceitos como Justiça, Prudência e convívio entre pares.”`
+      }
+    ];
+
+    const DISCOURSE_CASES = [
+      {
+        title: `01 · O Discurso Científico-Tecnocrático e Comte`,
+        surface: `“Este próximo teste envolve lasers mortais. Para sua segurança, por favor, ignore o fato de serem mortais.”`,
+        critique: `Segundo a Edição 01 (p. 8), herdamos do positivismo de Auguste Comte uma fé inabalável na ciência. GLaDOS se apropria do vocabulário neutro de laboratório para mascarar violência e controle como se fossem protocolos técnicos inevitáveis.`
+      },
+      {
+        title: `02 · O Humor como Anestésico Crítico`,
+        surface: `“Você foi muito bem! Na verdade, está escrito aqui no seu arquivo: pessoa horrível. Nem estávamos testando isso.”`,
+        critique: `A Ludusofia responde: “as piadas realmente são tudo isso? SIM!” O sarcasmo desarma a desconfiança do jogador, transformando a coerção institucional em entretenimento irônico enquanto o sujeito segue obedecendo às câmaras.`
+      },
+      {
+        title: `03 · O Bolo (Cake) como Promessa Ideológica`,
+        surface: `“Quando o teste terminar, você receberá bolo e aconselhamento sobre luto.”`,
+        critique: `Item nº 9 das Palavras Cruzadas da Edição 01: “A famosa promessa que nunca se cumpre”. Funciona como recompensa simbólica projetada para o futuro, mantendo o sujeito engajado na tarefa presente sem questionar a finalidade do sistema.`
+      },
+      {
+        title: `04 · Contraste: A Abertura Real da Valve via SDK`,
+        surface: `Em vez de cercar Half-Life com segredo jurídico, a Valve lançou gratuitamente o kit de desenvolvimento (SDK) aos fãs.`,
+        critique: `Enquanto Aperture encena a ciência fechada e autoritária, a Edição 01 (p. 4–5) mostra que os maiores sucessos da Valve — Counter-Strike, Team Fortress Classic e Day of Defeat — nasceram da criatividade livre de modders que a empresa contratou e emancipou.`
+      }
+    ];
+
+    const CROSSWORD_CLUES = [
+      { num: 1, clue: `A substância que te faz pular mais alto.`, answer: `Repulsion gel` },
+      { num: 2, clue: `A arma que permite criar portais e viajar entre dimensões.`, answer: `Portal gun` },
+      { num: 3, clue: `A sala onde os jogadores realizam os testes.`, answer: `Test chamber` },
+      { num: 4, clue: `As torres de disparo que você encontra nos testes.`, answer: `Turret` },
+      { num: 5, clue: `O nome da empresa onde os testes acontecem.`, answer: `Aperture` },
+      { num: 6, clue: `A inteligência artificial principal de Aperture Science.`, answer: `GLaDOS` },
+      { num: 7, clue: `O “simpático” robô que tenta ajudar, mas acaba complicando as coisas.`, answer: `Wheatley` },
+      { num: 8, clue: `O cubo que você carrega durante os testes, essencial para resolver puzzles.`, answer: `Companion Cube` },
+      { num: 9, clue: `A famosa promessa que nunca se cumpre.`, answer: `Cake` },
+      { num: 10, clue: `A protagonista do jogo, conhecida por sua habilidade de escapar dos testes.`, answer: `Chell` }
+    ];
+
+    const PAUTA_PRESETS = [
+      { axis: `Existência, Consciência & Luto`, game: `Spiritfarer`, thinker: `Aristóteles (Ética a Nicômaco)`, thesis: `Como a prática cotidiana do cuidado e da despedida traduz a prudência e o convívio entre pares?` },
+      { axis: `Existência, Consciência & Luto`, game: `Project Zomboid`, thinker: `Martin Heidegger`, thesis: `De que maneira a certeza da morte iminente transforma cada objeto trivial do mapa em decisão existencial?` },
+      { axis: `Linguagem, Poder & Vigilância`, game: `American Arcadia`, thinker: `Guy Debord & Shoshana Zuboff`, thesis: `Quando a vida inteira é transmitida como entretenimento, onde termina o espetáculo e começa a extração de dados?` },
+      { axis: `Linguagem, Poder & Vigilância`, game: `Stray`, thinker: `Platão (Alegoria da Caverna)`, thesis: `O que os robôs subterrâneos revelam sobre a busca humana pela luz e pela verdade fora da cúpula?` }
+    ];
+
+    /* ══ ESTADO DA APLICAÇÃO ══ */
+    const appState = {
+      activeBeat: 0,
+      editionFilter: `all`,
+      axisFilter: `all`,
+      selectedEditionNum: 1,
+      activeDiscourse: 0,
+      crosswordInputs: {},
+      showGabarito: false,
+      userPautas: []
+    };
+
+    /* ══ SCROLLYTELLING GRAPHIC (CONSTELAÇÃO DIALÉTICA) ══ */
+    function buildGraphic() {
+      const svg = document.getElementById(`constellationSvg`);
+      if (!svg) return;
+
+      const ns = `http://www.w3.org/2000/svg`;
+      svg.innerHTML = ``;
+
+      // Column headers
+      const hLeft = document.createElementNS(ns, `text`);
+      hLeft.setAttribute(`x`, `24`);
+      hLeft.setAttribute(`y`, `26`);
+      hLeft.setAttribute(`class`, `svg-axis-label`);
+      hLeft.textContent = `EDIÇÕES 2026`;
+      svg.appendChild(hLeft);
+
+      const hRight = document.createElementNS(ns, `text`);
+      hRight.setAttribute(`x`, `390`);
+      hRight.setAttribute(`y`, `26`);
+      hRight.setAttribute(`class`, `svg-axis-label`);
+      hRight.textContent = `EIXOS & PENSADORES`;
+      svg.appendChild(hRight);
+
+      // Horizontal baseline rule
+      const topRule = document.createElementNS(ns, `line`);
+      topRule.setAttribute(`x1`, `24`);
+      topRule.setAttribute(`y1`, `38`);
+      topRule.setAttribute(`x2`, `616`);
+      topRule.setAttribute(`y2`, `38`);
+      topRule.setAttribute(`stroke`, `var(--outline-variant)`);
+      topRule.setAttribute(`stroke-width`, `1`);
+      svg.appendChild(topRule);
+
+      const edY = [78, 138, 198, 258, 318, 378];
+      const axY = [96, 186, 276, 366];
+
+      // Draw edges first so nodes sit above
+      EDITIONS.forEach((ed, idx) => {
+        ed.axesLit.forEach((axIdx, k) => {
+          const path = document.createElementNS(ns, `path`);
+          const x1 = 178;
+          const y1 = edY[idx];
+          const x2 = 382;
+          const y2 = axY[axIdx];
+          const cx1 = x1 + 85;
+          const cx2 = x2 - 85;
+          path.setAttribute(`d`, `M ${x1} ${y1} C ${cx1} ${y1}, ${cx2} ${y2}, ${x2} ${y2}`);
+          path.setAttribute(`class`, `svg-edge`);
+          path.setAttribute(`data-ed-edge`, String(idx));
+          path.setAttribute(`data-ax-edge`, String(axIdx));
+          path.setAttribute(`data-edge-order`, String(k));
+          svg.appendChild(path);
+        });
+      });
+
+      // Draw left nodes (Editions 01-06)
+      EDITIONS.forEach((ed, idx) => {
+        const g = document.createElementNS(ns, `g`);
+        g.setAttribute(`style`, `cursor: pointer;`);
+        g.addEventListener(`click`, function() { jumpToBeat(idx); });
+
+        const sq = document.createElementNS(ns, `rect`);
+        sq.setAttribute(`x`, `170`);
+        sq.setAttribute(`y`, String(edY[idx] - 5));
+        sq.setAttribute(`width`, `10`);
+        sq.setAttribute(`height`, `10`);
+        sq.setAttribute(`class`, `svg-square`);
+        sq.setAttribute(`id`, `svgEdNode-${idx}`);
+        g.appendChild(sq);
+
+        const lbl = document.createElementNS(ns, `text`);
+        lbl.setAttribute(`x`, `24`);
+        lbl.setAttribute(`y`, String(edY[idx] + 4));
+        lbl.setAttribute(`class`, `svg-node-text`);
+        lbl.setAttribute(`id`, `svgEdText-${idx}`);
+        lbl.textContent = `${ed.code} · ${ed.month}`;
+        g.appendChild(lbl);
+
+        svg.appendChild(g);
+      });
+
+      // Draw right nodes (4 Axes + thinkers)
+      const axisThinkers = [
+        `Comte, Debord, Zuboff, Orwell, Platão`,
+        `Heidegger, NieR, Spiritfarer, Gris`,
+        `Gótico, Bakhtin, Hollow Knight, Hades`,
+        `Valve SDK, Capitalismo, No Man's Sky`
+      ];
+
+      AXES.forEach((ax, idx) => {
+        const sq = document.createElementNS(ns, `rect`);
+        sq.setAttribute(`x`, `382`);
+        sq.setAttribute(`y`, String(axY[idx] - 5));
+        sq.setAttribute(`width`, `10`);
+        sq.setAttribute(`height`, `10`);
+        sq.setAttribute(`class`, `svg-square`);
+        sq.setAttribute(`id`, `svgAxNode-${idx}`);
+        svg.appendChild(sq);
+
+        const title = document.createElementNS(ns, `text`);
+        title.setAttribute(`x`, `404`);
+        title.setAttribute(`y`, String(axY[idx] + 2));
+        title.setAttribute(`class`, `svg-node-text`);
+        title.setAttribute(`id`, `svgAxText-${idx}`);
+        title.textContent = ax.short;
+        svg.appendChild(title);
+
+        const sub = document.createElementNS(ns, `text`);
+        sub.setAttribute(`x`, `404`);
+        sub.setAttribute(`y`, String(axY[idx] + 18));
+        sub.setAttribute(`class`, `svg-axis-label`);
+        sub.textContent = axisThinkers[idx];
+        svg.appendChild(sub);
+      });
+    }
+
+    function renderGraphic(i) {
+      appState.activeBeat = i;
+      const ed = EDITIONS[i] || EDITIONS[0];
+      const litAxes = new Set(ed.axesLit);
+
+      // Update edges: previous editions accumulate quietly, active edition glows in ink/taupe
+      document.querySelectorAll(`.svg-edge`).forEach(el => {
+        const edIdx = Number(el.getAttribute(`data-ed-edge`));
+        const order = Number(el.getAttribute(`data-edge-order`));
+        el.classList.remove(`is-lit`, `is-secondary-lit`);
+        if (edIdx === i) {
+          el.classList.add(order === 0 ? `is-lit` : `is-secondary-lit`);
+        } else if (edIdx < i) {
+          el.classList.add(`is-secondary-lit`);
+        }
+      });
+
+      EDITIONS.forEach((_, idx) => {
+        const sq = document.getElementById(`svgEdNode-${idx}`);
+        const tx = document.getElementById(`svgEdText-${idx}`);
+        if (sq) sq.classList.toggle(`is-lit`, idx <= i);
+        if (tx) tx.classList.toggle(`is-lit`, idx === i);
+      });
+
+      AXES.forEach((_, idx) => {
+        const sq = document.getElementById(`svgAxNode-${idx}`);
+        const tx = document.getElementById(`svgAxText-${idx}`);
+        const isCurrent = litAxes.has(idx);
+        if (sq) sq.classList.toggle(`is-axis-lit`, isCurrent);
+        if (tx) tx.classList.toggle(`is-lit`, isCurrent);
+      });
+
+      document.querySelectorAll(`.beat-btn`).forEach(btn => {
+        const bIdx = Number(btn.getAttribute(`data-beat`));
+        btn.classList.toggle(`is-active`, bIdx === i);
+      });
+
+      const capLabel = document.getElementById(`capLabel`);
+      const capText = document.getElementById(`capText`);
+      if (capLabel) capLabel.textContent = `Lâmina 0${ed.num} · ${ed.month} · ${ed.focusTag}`;
+      if (capText) capText.textContent = `${ed.editorialTitle} — ${ed.thinkers}.`;
+    }
+
+    function jumpToBeat(idx) {
+      const stepEl = document.querySelector(`.scrolly .step[data-step="${idx}"]`);
+      const nodes = document.querySelectorAll(`.scrolly .step`);
+      nodes.forEach(n => n.classList.remove(`is-active`));
+      if (stepEl) {
+        stepEl.classList.add(`is-active`);
+        stepEl.scrollIntoView({ behavior: `smooth`, block: `center` });
+      }
+      renderGraphic(idx);
+    }
+
+    function initScrollytelling() {
+      const stepsEl = document.getElementById(`scrollySteps`);
+      if (!stepsEl) return;
+
+      stepsEl.innerHTML = ``;
+      SCROLLY_BEATS.forEach((s, i) => {
+        stepsEl.insertAdjacentHTML(`beforeend`,
+          `<div class="step" data-step="${i}">
+            <article class="step-card">
+              <div class="step-meta">
+                <span class="label">Marco 0${i + 1} / 0${SCROLLY_BEATS.length}</span>
+                <span class="tag-taupe">${s.meta}</span>
+              </div>
+              <h3>${s.title}</h3>
+              <p>${s.body}</p>
+              <blockquote class="step-quote">${s.quote}</blockquote>
+            </article>
+          </div>`
+        );
+      });
+
+      buildGraphic();
+      renderGraphic(0);
+
+      const nodes = document.querySelectorAll(`.scrolly .step`);
+      if (nodes[0]) nodes[0].classList.add(`is-active`);
+
+      function activate(i) {
+        nodes.forEach(n => n.classList.remove(`is-active`));
+        if (nodes[i]) nodes[i].classList.add(`is-active`);
+        renderGraphic(i);
+      }
+
+      if (window.scrollama) {
+        const sc = scrollama();
+        sc.setup({ step: `.scrolly .step`, offset: 0.55 }).onStepEnter(function(resp) {
+          activate(resp.index);
+        });
+        window.addEventListener(`resize`, sc.resize);
+      } else {
+        const io = new IntersectionObserver(function(entries) {
+          entries.forEach(function(e) {
+            if (e.isIntersecting) activate(Number(e.target.dataset.step));
+          });
+        }, { rootMargin: `-45% 0px -45% 0px`, threshold: 0 });
+        nodes.forEach(function(n) { io.observe(n); });
+      }
+    }
+
+    /* ══ SEÇÃO II: ACERVO, FILTROS & SPECIMEN PLATE ══ */
+    function setEditionFilter(edVal) {
+      appState.editionFilter = edVal;
+      document.querySelectorAll(`#editionFilterPills button`).forEach(btn => {
+        btn.classList.toggle(`is-active`, btn.getAttribute(`data-ed`) === edVal);
+      });
+      if (edVal !== `all`) {
+        selectEditionSpecimen(Number(edVal));
+      }
+      renderArticlesTable();
+    }
+
+    function setAxisFilter(axisVal) {
+      appState.axisFilter = axisVal;
+      renderArticlesTable();
+    }
+
+    function getAxisLabel(axisId) {
+      const found = AXES.find(a => a.id === axisId);
+      return found ? found.short : axisId;
+    }
+
+    function renderArticlesTable() {
+      const tbody = document.getElementById(`articlesTableBody`);
+      if (!tbody) return;
+
+      const filtered = ARTICLES.filter(item => {
+        const matchEd = appState.editionFilter === `all` || String(item.ed) === appState.editionFilter;
+        const matchAx = appState.axisFilter === `all` || item.axis === appState.axisFilter;
+        return matchEd && matchAx;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="3" style="padding-block: var(--space-xl); color: var(--on-surface-variant);">Nenhum artigo combina essa edição com esse eixo temático. Selecione “Todas” para ampliar a busca no acervo.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(item => {
+        const isSel = item.ed === appState.selectedEditionNum ? `is-selected` : ``;
+        return `<tr class="${isSel}" onclick="selectEditionSpecimen(${item.ed})" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectEditionSpecimen(${item.ed});}">
+          <td class="row-ed">Ed. 0${item.ed}</td>
+          <td>
+            <span class="row-title">${item.title}</span>
+            <span class="row-lens"><strong>${item.game}</strong> — ${item.lens}</span>
+          </td>
+          <td><span class="tag-taupe">${getAxisLabel(item.axis)}</span></td>
+        </tr>`;
+      }).join(``);
+    }
+
+    function drawMiniCoverSvg(ed) {
+      const svg = document.getElementById(`specimenCoverSvg`);
+      if (!svg) return;
+
+      const shapes = {
+        portal: `<rect x="12" y="16" width="72" height="1" fill="var(--outline)"/>
+                 <text x="12" y="30" font-family="Bodoni Moda, serif" font-size="11" fill="var(--on-surface)">LUDUSOFIA</text>
+                 <ellipse cx="48" cy="72" rx="18" ry="28" fill="none" stroke="var(--outline)" stroke-width="1.5"/>
+                 <ellipse cx="48" cy="72" rx="9" ry="18" fill="none" stroke="var(--secondary)" stroke-width="1.2"/>
+                 <text x="12" y="116" font-family="Jost, sans-serif" font-size="7" letter-spacing="1.5" fill="var(--secondary)">ED. 01 · 2026</text>`,
+        arcadia: `<rect x="12" y="16" width="72" height="1" fill="var(--outline)"/>
+                  <text x="12" y="30" font-family="Bodoni Moda, serif" font-size="11" fill="var(--on-surface)">LUDUSOFIA</text>
+                  <rect x="20" y="46" width="56" height="44" fill="none" stroke="var(--outline)" stroke-width="1.2"/>
+                  <circle cx="48" cy="68" r="10" fill="none" stroke="var(--secondary)" stroke-width="1.2"/>
+                  <line x1="20" y1="68" x2="76" y2="68" stroke="var(--outline-variant)" stroke-width="1"/>
+                  <text x="12" y="116" font-family="Jost, sans-serif" font-size="7" letter-spacing="1.5" fill="var(--secondary)">ED. 02 · FEV</text>`,
+        nier: `<rect x="12" y="16" width="72" height="1" fill="var(--outline)"/>
+               <text x="12" y="30" font-family="Bodoni Moda, serif" font-size="11" fill="var(--on-surface)">LUDUSOFIA</text>
+               <polygon points="48,42 74,88 22,88" fill="none" stroke="var(--outline)" stroke-width="1.3"/>
+               <circle cx="48" cy="72" r="8" fill="var(--secondary)"/>
+               <text x="12" y="116" font-family="Jost, sans-serif" font-size="7" letter-spacing="1.5" fill="var(--secondary)">ED. 03 · MAI</text>`,
+        stray: `<rect x="12" y="16" width="72" height="1" fill="var(--outline)"/>
+                <text x="12" y="30" font-family="Bodoni Moda, serif" font-size="11" fill="var(--on-surface)">LUDUSOFIA</text>
+                <path d="M 22 92 L 22 58 Q 48 36 74 58 L 74 92 Z" fill="none" stroke="var(--outline)" stroke-width="1.3"/>
+                <rect x="42" y="68" width="12" height="24" fill="var(--secondary)"/>
+                <text x="12" y="116" font-family="Jost, sans-serif" font-size="7" letter-spacing="1.5" fill="var(--secondary)">ED. 04 · JUN</text>`,
+        gothic: `<rect x="12" y="16" width="72" height="1" fill="var(--outline)"/>
+                 <text x="12" y="30" font-family="Bodoni Moda, serif" font-size="11" fill="var(--on-surface)">LUDUSOFIA</text>
+                 <path d="M 26 94 L 26 62 L 48 40 L 70 62 L 70 94" fill="none" stroke="var(--outline)" stroke-width="1.3"/>
+                 <line x1="48" y1="40" x2="48" y2="94" stroke="var(--secondary)" stroke-width="1.2"/>
+                 <text x="12" y="116" font-family="Jost, sans-serif" font-size="7" letter-spacing="1.5" fill="var(--secondary)">ED. 05 · AGO</text>`,
+        spiritfarer: `<rect x="12" y="16" width="72" height="1" fill="var(--outline)"/>
+                      <text x="12" y="30" font-family="Bodoni Moda, serif" font-size="11" fill="var(--on-surface)">LUDUSOFIA</text>
+                      <path d="M 18 76 Q 48 94 78 76" fill="none" stroke="var(--outline)" stroke-width="1.5"/>
+                      <line x1="48" y1="44" x2="48" y2="82" stroke="var(--outline)" stroke-width="1.2"/>
+                      <polygon points="48,44 68,68 48,68" fill="var(--secondary)"/>
+                      <text x="12" y="116" font-family="Jost, sans-serif" font-size="7" letter-spacing="1.5" fill="var(--secondary)">ED. 06 · DEZ</text>`
+      };
+      svg.innerHTML = shapes[ed.coverPattern] || shapes.portal;
+    }
+
+    function selectEditionSpecimen(edNum) {
+      appState.selectedEditionNum = edNum;
+      const ed = EDITIONS.find(e => e.num === edNum) || EDITIONS[0];
+
+      const metaEl = document.getElementById(`specMeta`);
+      const titleEl = document.getElementById(`specTitle`);
+      const tagEl = document.getElementById(`specThemeTag`);
+      const quoteEl = document.getElementById(`specQuote`);
+      const sumEl = document.getElementById(`specSumario`);
+      const refsEl = document.getElementById(`specRefs`);
+
+      if (metaEl) metaEl.textContent = `Edição 0${ed.num} · ${ed.month}`;
+      if (titleEl) titleEl.textContent = ed.editorialTitle;
+      if (tagEl) tagEl.textContent = ed.focusTag;
+      if (quoteEl) quoteEl.textContent = ed.quote;
+      if (refsEl) refsEl.textContent = ed.thinkers;
+      if (sumEl) {
+        sumEl.innerHTML = ed.sumario.map(row =>
+          `<li><span>${row.title}</span><span class="specimen-page">${row.page}</span></li>`
+        ).join(``);
+      }
+
+      drawMiniCoverSvg(ed);
+      renderArticlesTable();
+    }
+
+    function renderAxisChart() {
+      const svg = document.getElementById(`axisChartSvg`);
+      if (!svg) return;
+      const ns = `http://www.w3.org/2000/svg`;
+      svg.innerHTML = ``;
+
+      const marginLeft = 265;
+      const marginRight = 95;
+      const maxWidth = 760 - marginLeft - marginRight;
+      const maxVal = 10;
+      const rowH = 52;
+      const startY = 34;
+
+      // Vertical gridlines (minimal, horizontal-bar chart)
+      [0, 2, 4, 6, 8, 10].forEach(tick => {
+        const x = marginLeft + (tick / maxVal) * maxWidth;
+        const line = document.createElementNS(ns, `line`);
+        line.setAttribute(`x1`, String(x));
+        line.setAttribute(`y1`, `20`);
+        line.setAttribute(`x2`, String(x));
+        line.setAttribute(`y2`, String(startY + AXES.length * rowH - 12));
+        line.setAttribute(`stroke`, tick === 0 ? `var(--outline)` : `var(--outline-variant)`);
+        line.setAttribute(`stroke-width`, `1`);
+        svg.appendChild(line);
+
+        const tLabel = document.createElementNS(ns, `text`);
+        tLabel.setAttribute(`x`, String(x));
+        tLabel.setAttribute(`y`, String(startY + AXES.length * rowH + 6));
+        tLabel.setAttribute(`text-anchor`, `middle`);
+        tLabel.setAttribute(`class`, `svg-axis-label`);
+        tLabel.textContent = String(tick);
+        svg.appendChild(tLabel);
+      });
+
+      const dataColors = [`var(--data-1)`, `var(--data-2)`, `var(--data-3)`, `var(--data-4)`];
+
+      AXES.forEach((ax, idx) => {
+        const y = startY + idx * rowH;
+        const barW = (ax.count / maxVal) * maxWidth;
+
+        const nameTxt = document.createElementNS(ns, `text`);
+        nameTxt.setAttribute(`x`, `0`);
+        nameTxt.setAttribute(`y`, String(y + 18));
+        nameTxt.setAttribute(`font-family`, `var(--font-label)`);
+        nameTxt.setAttribute(`font-size`, `11`);
+        nameTxt.setAttribute(`letter-spacing`, `0.12em`);
+        nameTxt.setAttribute(`fill`, `var(--on-surface)`);
+        nameTxt.textContent = ax.label.toUpperCase();
+        svg.appendChild(nameTxt);
+
+        const bar = document.createElementNS(ns, `rect`);
+        bar.setAttribute(`x`, String(marginLeft));
+        bar.setAttribute(`y`, String(y + 7));
+        bar.setAttribute(`width`, String(barW));
+        bar.setAttribute(`height`, `14`);
+        bar.setAttribute(`fill`, dataColors[idx] || `var(--data-1)`);
+        svg.appendChild(bar);
+
+        const endSq = document.createElementNS(ns, `rect`);
+        endSq.setAttribute(`x`, String(marginLeft + barW - 3));
+        endSq.setAttribute(`y`, String(y + 5));
+        endSq.setAttribute(`width`, `6`);
+        endSq.setAttribute(`height`, `18`);
+        endSq.setAttribute(`fill`, `var(--on-surface)`);
+        svg.appendChild(endSq);
+
+        const valTxt = document.createElementNS(ns, `text`);
+        valTxt.setAttribute(`x`, String(marginLeft + barW + 12));
+        valTxt.setAttribute(`y`, String(y + 18));
+        valTxt.setAttribute(`font-family`, `var(--font-headline)`);
+        valTxt.setAttribute(`font-size`, `16`);
+        valTxt.setAttribute(`fill`, `var(--on-surface)`);
+        valTxt.textContent = `${ax.count} pautas`;
+        svg.appendChild(valTxt);
+      });
+    }
+
+    /* ══ SEÇÃO III: ANALISADOR DE DISCURSO & PALAVRAS CRUZADAS ══ */
+    function selectDiscourse(idx) {
+      appState.activeDiscourse = idx;
+      document.querySelectorAll(`.discourse-btn`).forEach(btn => {
+        btn.classList.toggle(`is-active`, Number(btn.getAttribute(`data-disc`)) === idx);
+      });
+      const plate = document.getElementById(`discoursePlate`);
+      const item = DISCOURSE_CASES[idx] || DISCOURSE_CASES[0];
+      if (!plate) return;
+
+      plate.innerHTML = `
+        <span class="kicker">${item.title}</span>
+        <div class="discourse-pair">
+          <div>
+            <span class="field-label">Enunciado ou Fato</span>
+            <p style="margin-top: var(--space-xs); font-style: italic;">${item.surface}</p>
+          </div>
+          <div>
+            <span class="field-label">Leitura da Ludusofia (Ed. 01)</span>
+            <p style="margin-top: var(--space-xs); color: var(--on-surface-variant);">${item.critique}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function normalizeAnswer(str) {
+      return String(str || ``)
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, ` `);
+    }
+
+    function renderCrossword() {
+      const listEl = document.getElementById(`crosswordList`);
+      if (!listEl) return;
+
+      listEl.innerHTML = CROSSWORD_CLUES.map(item => {
+        const savedVal = appState.crosswordInputs[item.num] || ``;
+        const displayVal = appState.showGabarito ? item.answer : savedVal;
+        const isCorrect = normalizeAnswer(displayVal) === normalizeAnswer(item.answer);
+        const stateClass = appState.showGabarito || (savedVal && isCorrect) ? `is-correct` : ``;
+        const feedbackText = appState.showGabarito
+          ? `Gabarito Ed. 01: ${item.answer}`
+          : (savedVal && isCorrect ? `Correto` : ``);
+
+        return `<div class="cw-item">
+          <div class="cw-input-row">
+            <div class="cw-field">
+              <label for="cw-input-${item.num}" class="field-label">${item.num}. ${item.clue}</label>
+              <input
+                type="text"
+                id="cw-input-${item.num}"
+                class="atelier-input ${stateClass}"
+                value="${displayVal.replace(/"/g, `&quot;`)}"
+                placeholder="Digite o termo em inglês…"
+                oninput="updateCrosswordInput(${item.num}, this.value)"
+              >
+            </div>
+            <button type="button" class="btn-secondary" onclick="giveCrosswordHint(${item.num})" style="min-height: 44px; padding-inline: var(--space-md);">Dica</button>
+          </div>
+          <div class="cw-feedback ${isCorrect ? `ok` : ``}" id="cw-fb-${item.num}">${feedbackText}</div>
+        </div>`;
+      }).join(``);
+
+      updateCrosswordScore();
+    }
+
+    function updateCrosswordInput(num, val) {
+      appState.showGabarito = false;
+      const gabBtn = document.getElementById(`toggleGabaritoBtn`);
+      if (gabBtn) gabBtn.textContent = `Revelar Gabarito (Ed. 01)`;
+
+      appState.crosswordInputs[num] = val;
+      const clue = CROSSWORD_CLUES.find(c => c.num === num);
+      const inputEl = document.getElementById(`cw-input-${num}`);
+      const fbEl = document.getElementById(`cw-fb-${num}`);
+      if (clue && inputEl && fbEl) {
+        const ok = normalizeAnswer(val) === normalizeAnswer(clue.answer);
+        inputEl.classList.toggle(`is-correct`, ok);
+        inputEl.classList.remove(`is-wrong`);
+        fbEl.textContent = ok ? `Correto` : ``;
+        fbEl.className = `cw-feedback ${ok ? `ok` : ``}`;
+      }
+      updateCrosswordScore();
+      persistAppState();
+    }
+
+    function giveCrosswordHint(num) {
+      const clue = CROSSWORD_CLUES.find(c => c.num === num);
+      const inputEl = document.getElementById(`cw-input-${num}`);
+      const fbEl = document.getElementById(`cw-fb-${num}`);
+      if (!clue || !inputEl || !fbEl) return;
+      const words = clue.answer.split(` `);
+      const pattern = words.map(w => `${w[0]}${`·`.repeat(Math.max(1, w.length - 1))}`).join(` `);
+      fbEl.textContent = `Dica (${clue.answer.length} caracteres): ${pattern}`;
+      fbEl.className = `cw-feedback`;
+      inputEl.focus();
+    }
+
+    function updateCrosswordScore() {
+      const scoreEl = document.getElementById(`cwScoreDisplay`);
+      let score = 0;
+      CROSSWORD_CLUES.forEach(c => {
+        const val = appState.showGabarito ? c.answer : (appState.crosswordInputs[c.num] || ``);
+        if (normalizeAnswer(val) === normalizeAnswer(c.answer)) score += 1;
+      });
+      if (scoreEl) scoreEl.textContent = `${score} / ${CROSSWORD_CLUES.length}`;
+      return score;
+    }
+
+    function checkAllCrossword() {
+      appState.showGabarito = false;
+      let filled = 0;
+      CROSSWORD_CLUES.forEach(c => {
+        const val = appState.crosswordInputs[c.num] || ``;
+        const inputEl = document.getElementById(`cw-input-${c.num}`);
+        const fbEl = document.getElementById(`cw-fb-${c.num}`);
+        if (!inputEl || !fbEl) return;
+        if (val.trim()) filled += 1;
+
+        const ok = normalizeAnswer(val) === normalizeAnswer(c.answer);
+        inputEl.classList.toggle(`is-correct`, ok);
+        inputEl.classList.toggle(`is-wrong`, Boolean(val.trim()) && !ok);
+        if (ok) {
+          fbEl.textContent = `Correto`;
+          fbEl.className = `cw-feedback ok`;
+        } else if (val.trim()) {
+          fbEl.textContent = `Ainda não — revise a pista ou peça uma dica`;
+          fbEl.className = `cw-feedback err`;
+        } else {
+          fbEl.textContent = ``;
+        }
+      });
+
+      const score = updateCrosswordScore();
+      const msgEl = document.getElementById(`cwStatusMsg`);
+      if (msgEl) {
+        if (score === 10) {
+          msgEl.textContent = `10/10 — Mesmo sob o escrutínio de GLaDOS, o teste foi concluído com êxito.`;
+        } else if (filled === 0) {
+          msgEl.textContent = `Preencha ao menos um termo para verificar seu progresso.`;
+        } else {
+          msgEl.textContent = `${score} de 10 termos confirmados até agora.`;
+        }
+      }
+    }
+
+    function toggleCrosswordAnswers() {
+      appState.showGabarito = !appState.showGabarito;
+      const btn = document.getElementById(`toggleGabaritoBtn`);
+      if (btn) {
+        btn.textContent = appState.showGabarito ? `Ocultar Gabarito` : `Revelar Gabarito (Ed. 01)`;
+      }
+      renderCrossword();
+      const msgEl = document.getElementById(`cwStatusMsg`);
+      if (msgEl) {
+        msgEl.textContent = appState.showGabarito
+          ? `Exibindo o gabarito autêntico publicado na página 7 da Edição 01.`
+          : `Gabarito ocultado — suas respostas anteriores foram mantidas.`;
+      }
+    }
+
+    function resetCrossword(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmar Reinício`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Reiniciar Teste`;
+      }
+      appState.crosswordInputs = {};
+      appState.showGabarito = false;
+      const gabBtn = document.getElementById(`toggleGabaritoBtn`);
+      if (gabBtn) gabBtn.textContent = `Revelar Gabarito (Ed. 01)`;
+      const msgEl = document.getElementById(`cwStatusMsg`);
+      if (msgEl) msgEl.textContent = `Teste reiniciado.`;
+      renderCrossword();
+      persistAppState();
+    }
+
+    /* ══ SEÇÃO IV: LABORATÓRIO DE PAUTAS & PERSISTÊNCIA ══ */
+    function applyPautaPreset(val) {
+      if (val === ``) return;
+      const p = PAUTA_PRESETS[Number(val)];
+      if (!p) return;
+      const axisEl = document.getElementById(`pautaAxis`);
+      const gameEl = document.getElementById(`pautaGame`);
+      const thinkerEl = document.getElementById(`pautaThinker`);
+      const thesisEl = document.getElementById(`pautaThesis`);
+      if (axisEl) axisEl.value = p.axis;
+      if (gameEl) gameEl.value = p.game;
+      if (thinkerEl) thinkerEl.value = p.thinker;
+      if (thesisEl) thesisEl.value = p.thesis;
+    }
+
+    function submitPauta(event) {
+      event.preventDefault();
+      const axisEl = document.getElementById(`pautaAxis`);
+      const gameEl = document.getElementById(`pautaGame`);
+      const thinkerEl = document.getElementById(`pautaThinker`);
+      const thesisEl = document.getElementById(`pautaThesis`);
+      const msgEl = document.getElementById(`pautaFormMsg`);
+
+      if (!axisEl || !gameEl || !thinkerEl || !thesisEl) return;
+
+      const game = gameEl.value.trim();
+      const thinker = thinkerEl.value.trim();
+      const thesis = thesisEl.value.trim();
+      if (game.length < 2 || thinker.length < 2 || thesis.length < 10) {
+        if (msgEl) msgEl.textContent = `Preencha jogo, pensador e uma pergunta filosófica com ao menos 10 caracteres.`;
+        return;
+      }
+
+      appState.userPautas.unshift({
+        id: Date.now(),
+        axis: axisEl.value,
+        game: game,
+        thinker: thinker,
+        thesis: thesis
+      });
+
+      gameEl.value = ``;
+      thinkerEl.value = ``;
+      thesisEl.value = ``;
+      const presetEl = document.getElementById(`pautaPreset`);
+      if (presetEl) presetEl.value = ``;
+      if (msgEl) msgEl.textContent = `Ficha de pauta registrada no seu caderno local.`;
+
+      renderPautasList();
+      persistAppState();
+    }
+
+    function removePauta(id) {
+      appState.userPautas = appState.userPautas.filter(p => p.id !== id);
+      renderPautasList();
+      persistAppState();
+    }
+
+    function renderPautasList() {
+      const container = document.getElementById(`pautaListContainer`);
+      if (!container) return;
+
+      if (!appState.userPautas || appState.userPautas.length === 0) {
+        container.innerHTML = `<p style="color: var(--on-surface-variant); font-size: 0.9375rem; margin: 0;">Nenhuma ficha registrada ainda. Selecione uma inspiração acima ou proponha um diálogo inédito entre jogo e filosofia.</p>`;
+        return;
+      }
+
+      container.innerHTML = appState.userPautas.map(p =>
+        `<article class="pauta-card">
+          <div>
+            <span class="tag-taupe">${p.axis}</span>
+            <h4 style="font-family: var(--font-headline); font-weight: 400; font-size: 1.15rem; margin: var(--space-xs) 0;">${p.game} × ${p.thinker}</h4>
+            <p style="margin: 0; font-size: 0.9375rem; color: var(--on-surface-variant);">${p.thesis}</p>
+          </div>
+          <button type="button" class="btn-secondary" onclick="removePauta(${p.id})" aria-label="Remover ficha ${p.game}" style="min-height: 44px; padding-inline: var(--space-sm);">Remover</button>
+        </article>`
+      ).join(``);
+    }
+
+    function exportPautasText() {
+      const msgEl = document.getElementById(`pautaFormMsg`);
+      if (!appState.userPautas || appState.userPautas.length === 0) {
+        if (msgEl) msgEl.textContent = `Registre ao menos uma ficha de pauta antes de exportar.`;
+        return;
+      }
+      const lines = [
+        `LUDUSOFIA — FICHAS DE PAUTA FILOSÓFICA`,
+        `=======================================`,
+        ``
+      ];
+      appState.userPautas.forEach((p, idx) => {
+        lines.push(`${idx + 1}. [${p.axis}] ${p.game} × ${p.thinker}`);
+        lines.push(`   Tese: ${p.thesis}`);
+        lines.push(``);
+      });
+      const content = lines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `ludusofia-pautas.txt`
+        });
+        if (msgEl) msgEl.textContent = `Arquivo ludusofia-pautas.txt exportado.`;
+      } else {
+        if (msgEl) msgEl.textContent = `Exportação disponível no ambiente integrado do Gemini Notebook.`;
+      }
+    }
+
+    /* ══ PERSISTÊNCIA VIA NOTEBOOK APP API ══ */
+    async function persistAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            crosswordInputs: appState.crosswordInputs,
+            userPautas: appState.userPautas,
+            selectedEditionNum: appState.selectedEditionNum
+          });
+        } catch (err) {
+          // Falha silenciosa em preview isolado
+        }
+      }
+    }
+
+    async function loadPersistedState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.crosswordInputs && typeof saved.crosswordInputs === `object`) {
+              appState.crosswordInputs = saved.crosswordInputs;
+            }
+            if (Array.isArray(saved.userPautas)) {
+              appState.userPautas = saved.userPautas;
+            }
+            if (typeof saved.selectedEditionNum === `number`) {
+              appState.selectedEditionNum = saved.selectedEditionNum;
+            }
+          }
+        } catch (err) {
+          // Segue com estado inicial limpo
+        }
+      }
+    }
+
+    /* ══ REVEAL DE SEÇÕES & NAVEGAÇÃO ══ */
+    function initNavigation() {
+      const links = document.querySelectorAll(`.masthead-nav .nav-link`);
+      links.forEach(link => {
+        link.addEventListener(`click`, function() {
+          links.forEach(l => l.classList.remove(`is-active`));
+          link.classList.add(`is-active`);
+        });
+      });
+    }
+
+    function initReveals() {
+      const items = document.querySelectorAll(`.reveal-on-scroll`);
+      if (!(`IntersectionObserver` in window)) {
+        items.forEach(el => el.classList.add(`is-visible`));
+        return;
+      }
+      const io = new IntersectionObserver(function(entries, obs) {
+        entries.forEach(function(e) {
+          if (!e.isIntersecting) return;
+          e.target.classList.add(`is-visible`);
+          obs.unobserve(e.target);
+        });
+      }, { threshold: 0.1 });
+      items.forEach(el => io.observe(el));
+    }
+
+    /* ══ BOOTSTRAP ══ */
+    async function bootstrap() {
+      await loadPersistedState();
+      initNavigation();
+      initScrollytelling();
+      selectEditionSpecimen(appState.selectedEditionNum);
+      renderAxisChart();
+      selectDiscourse(0);
+      renderCrossword();
+      renderPautasList();
+      initReveals();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, bootstrap);
+  </script>
+</body>
+</html>
